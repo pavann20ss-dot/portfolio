@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Pavan S — Civil Engineering student at REVA University." />
+  <title>Pavan S | Civil Engineering Student</title>
+
+  <!-- ===== Google Fonts (free, modern fonts) ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- ===== Our own CSS file ===== -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION BAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+
+      <a href="#home" class="logo">Pavan<span>.</span></a>
+
+      <!-- Hamburger button (shown only on mobile) -->
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menu links -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About Me</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#civil" class="nav-link">Civil Engineering</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Light / Dark theme button -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============ 1. HOME ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-hello">Hello, I'm</p>
+        <h1 class="hero-name">Pavan S</h1>
+        <h2 class="hero-title">Civil Engineering Student</h2>
+        <p class="hero-desc">
+          I am a Civil Engineering student at REVA University.
+          I enjoy understanding how safe, smart and sustainable structures
+          are designed and built.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+        <div class="shape"></div>
+        <img src="assets/hero-civil-engineering.svg" alt="Civil engineering illustration: modern 3D building with structural blueprint" />
+      </div>
+    </div>
+
+    <!-- Scroll down arrow -->
+    <a href="#about" class="scroll-down" aria-label="Scroll down">↓</a>
+  </section>
+
+  <!-- ============ 2. ABOUT ME ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title">About <span>Me</span></h2>
+
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
+               alt="Civil engineering drawings and site planning" />
+        </div>
+
+        <div class="about-text">
+          <h3>Civil Engineering Student &amp; Lifelong Learner</h3>
+          <p>
+            My name is Pavan S. I am a Civil Engineering student at REVA University
+            with a deep interest in how buildings, bridges and infrastructure are
+            planned and built.
+          </p>
+          <p>
+            I am currently building my skills in AutoCAD, Revit and STAAD.Pro through
+            coursework and self-study. My goal is to grow into an engineer who designs
+            safe, sustainable and useful structures.
+          </p>
+
+          <!-- Small information cards -->
+          <div class="about-info">
+            <div><strong>Name:</strong> Pavan S</div>
+            <div><strong>University:</strong> REVA University</div>
+            <div><strong>Field:</strong> Civil Engineering</div>
+            <div><strong>Status:</strong> Student</div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. EDUCATION ============ -->
+  <section class="section section-alt" id="education">
+    <div class="container">
+      <h2 class="section-title">My <span>Education</span></h2>
+      <p class="section-subtitle">Where I study and what I am learning.</p>
+
+      <div class="edu-grid">
+        <!-- Current education -->
+        <article class="edu-card">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-body">
+            <span class="edu-badge">Current</span>
+            <h3>Civil Engineering</h3>
+            <h4>REVA University</h4>
+            <p>
+              Currently pursuing Civil Engineering, learning core subjects such as
+              structural engineering, construction technology, surveying and
+              environmental engineering.
+            </p>
+          </div>
+        </article>
+
+        <!-- What I am studying -->
+        <article class="edu-card">
+          <div class="edu-icon">📘</div>
+          <div class="edu-body">
+            <span class="edu-badge">Coursework</span>
+            <h3>Subjects I Am Studying</h3>
+            <h4>Core Civil Engineering subjects</h4>
+            <p>The main subjects that build my engineering foundation:</p>
+            <div class="course-list">
+              <span>Engineering Mathematics</span>
+              <span>Mechanics</span>
+              <span>Strength of Materials</span>
+              <span>Surveying</span>
+              <span>Concrete Technology</span>
+              <span>Transportation Engineering</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. CIVIL ENGINEERING ============ -->
+  <section class="section" id="civil">
+    <div class="container">
+      <h2 class="section-title">Civil <span>Engineering</span></h2>
+      <p class="section-subtitle">
+        The areas of civil engineering I study and want to work in.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon">🏗️</div>
+          <h3>Structural Design</h3>
+          <p>Understanding beams, columns and foundations so buildings stay strong and safe for many years.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🛣️</div>
+          <h3>Highways &amp; Roads</h3>
+          <p>Learning how smooth and safe roads are planned with proper drainage, signage and traffic flow.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💧</div>
+          <h3>Water Resources</h3>
+          <p>Studying water supply, drainage and sewage systems that keep communities clean and healthy.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧱</div>
+          <h3>Construction Management</h3>
+          <p>Learning how time, cost, quality and safety are managed so projects finish on budget and on schedule.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📐</div>
+          <h3>Drawing &amp; Estimation</h3>
+          <p>Practising detailed drawings in AutoCAD and simple cost estimates for small structures.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🌿</div>
+          <h3>Sustainable Building</h3>
+          <p>Reading about eco-friendly materials and green methods that reduce pollution and save energy.</p>
+        </article>
+      </div>
+
+      <!-- Civil Engineering interests -->
+      <div class="interests">
+        <h3>My Civil Engineering Interests</h3>
+        <div class="interest-tags">
+          <span>Structural Design</span>
+          <span>Sustainable Construction</span>
+          <span>Construction Management</span>
+          <span>Transportation &amp; Highways</span>
+          <span>Water Resources</span>
+          <span>3D Modelling (BIM)</span>
+          <span>Site Engineering</span>
+          <span>Green Buildings</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SKILLS ============ -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <h2 class="section-title">My <span>Skills</span></h2>
+      <p class="section-subtitle">Software I am learning and personal strengths I bring to a team.</p>
+
+      <div class="skills-grid">
+        <!-- Left: software I am learning right now -->
+        <div class="learning-list">
+          <h3 class="skills-subtitle">Learning Now</h3>
+
+          <div class="learning-card">
+            <div class="learning-icon">📐</div>
+            <div>
+              <h4>AutoCAD <span class="badge">Learning</span></h4>
+              <p>Creating 2D drawings, floor plans and detailed layouts.</p>
+            </div>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon">🏢</div>
+            <div>
+              <h4>Revit <span class="badge">Learning</span></h4>
+              <p>Building 3D models and learning the BIM design workflow.</p>
+            </div>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon">🏗️</div>
+            <div>
+              <h4>STAAD.Pro <span class="badge">Learning</span></h4>
+              <p>Learning structural analysis and design of frames, beams and slabs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: personal skills -->
+        <div class="skill-tags-wrap">
+          <h3 class="skills-subtitle">Personal Skills</h3>
+          <div class="skill-tags">
+            <span>Team Work</span>
+            <span>Problem Solving</span>
+            <span>Quick Learner</span>
+            <span>Time Management</span>
+            <span>Communication</span>
+            <span>Attention to Detail</span>
+            <span>Curiosity</span>
+            <span>Safety First</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PROJECTS ============ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title">My <span>Projects</span></h2>
+      <p class="section-subtitle">Academic and self-study projects I have worked on so far.</p>
+
+      <div class="card-grid project-grid">
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Residential building" />
+          <div class="project-body">
+            <h3>Residential Building Design</h3>
+            <p>Prepared floor plans and a basic structural layout of a residential building using AutoCAD as a design exercise.</p>
+            <div class="tags"><span>AutoCAD</span><span>Design</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80" alt="Highway bridge" />
+          <div class="project-body">
+            <h3>Highway Alignment Study</h3>
+            <p>A study project on road alignment, cross-section and drainage for a short highway stretch.</p>
+            <div class="tags"><span>Highway</span><span>Surveying</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=800&q=80" alt="Water supply" />
+          <div class="project-body">
+            <h3>Water Supply Layout Study</h3>
+            <p>Designed a simple water distribution layout for a small community as a coursework project.</p>
+            <div class="tags"><span>Water Resources</span><span>Piping</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Construction site" />
+          <div class="project-body">
+            <h3>Quantity Surveying Practice</h3>
+            <p>Prepared a bill of quantities and a simple cost estimate for a small RCC structure as a practice exercise.</p>
+            <div class="tags"><span>BOQ</span><span>Estimation</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1590644365607-1c5a1e0d6e8b?auto=format&fit=crop&w=800&q=80" alt="3D model of building" />
+          <div class="project-body">
+            <h3>3D Modelling Practice</h3>
+            <p>Built 3D models of rooms and buildings in Revit to understand the BIM workflow.</p>
+            <div class="tags"><span>Revit</span><span>3D Modelling</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="Green building study" />
+          <div class="project-body">
+            <h3>Sustainable Construction Study</h3>
+            <p>Researched eco-friendly construction materials and their effect on building energy use for a class assignment.</p>
+            <div class="tags"><span>Sustainable</span><span>Research</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. CONTACT ============ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <h2 class="section-title">Professional <span>Contact</span></h2>
+      <p class="section-subtitle">
+        For internships, project opportunities and professional enquiries — feel free to reach out.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Left: contact details -->
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📧</div>
+            <div><h4>Email</h4><p></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><h4>Phone</h4><p></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💼</div>
+            <div><h4>LinkedIn</h4><p></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><h4>Location</h4><p></p></div>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required />
+              <small class="error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+              <small class="error"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Internship enquiry" required />
+            <small class="error"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <small class="error"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Pavan S. All rights reserved.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Our JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>

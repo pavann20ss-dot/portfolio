@@ -1,0 +1,962 @@
+/* =========================================================
+   PORTFOLIO WEBSITE - STYLES
+   Step 1: Define colors and sizes (CSS variables)
+   ========================================================= */
+
+:root {
+  /* Main colors */
+  --bg: #f7f9fc;            /* page background */
+  --surface: #ffffff;       /* card background */
+  --text: #1f2937;          /* main text color */
+  --text-soft: #6b7280;     /* lighter text */
+  --primary: #2563eb;       /* blue - main brand color */
+  --primary-dark: #1d4ed8;  /* darker blue for hover */
+  --accent: #f59e0b;        /* orange highlight */
+  --border: #e5e7eb;        /* border lines */
+
+  /* Sizes */
+  --radius: 16px;           /* rounded corners */
+  --shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  --nav-height: 70px;
+  --max-width: 1140px;      /* website content width */
+}
+
+/* Dark mode colors (turned on by adding .dark to <body>) */
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #e5e7eb;
+  --text-soft: #94a3b8;
+  --border: #334155;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+/* =========================================================
+   Step 2: Reset & base styles
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;      /* smooth scrolling when clicking links */
+  scroll-padding-top: var(--nav-height); /* don't hide titles behind navbar */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background .3s, color .3s;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(var(--max-width), 92%);   /* responsive width */
+  margin-inline: auto;                  /* center horizontally */
+}
+
+/* =========================================================
+   Step 3: Navigation bar
+   ========================================================= */
+.navbar {
+  position: fixed;              /* stays on screen while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  background: transparent;
+  z-index: 1000;
+  transition: background .3s, box-shadow .3s;
+}
+
+/* When we scroll down, add background so text stays readable */
+.navbar.scrolled {
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.nav-inner {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  margin-right: auto;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  position: relative;
+  padding: 6px 0;
+  transition: color .2s;
+}
+
+/* Underline animation under the active/hovered link */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width .3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--primary);
+}
+
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.05);
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  width: 26px;
+  height: 3px;
+  background: var(--text);
+  border-radius: 3px;
+  transition: .3s;
+}
+
+/* When menu is open, turn the 3 lines into an X */
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =========================================================
+   Step 4: Hero (Home) section
+   ========================================================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+  background:
+    radial-gradient(600px 300px at 10% 20%, rgba(37, 99, 235, .15), transparent),
+    radial-gradient(500px 300px at 90% 80%, rgba(245, 158, 11, .15), transparent);
+  position: relative;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-hello {
+  color: var(--primary);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.hero-name {
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.1;
+}
+
+.hero-title {
+  font-size: clamp(22px, 3.5vw, 34px);
+  color: var(--accent);
+  font-weight: 600;
+  margin: 6px 0 14px;
+}
+
+.hero-desc {
+  color: var(--text-soft);
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.hero-social a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  transition: .25s;
+}
+
+.hero-social a:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-4px);
+}
+
+/* Profile photo with a moving gradient shape behind it */
+.hero-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.hero-image img {
+  width: min(460px, 100%);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 8px solid var(--surface);
+  box-shadow: 0 20px 50px rgba(37, 99, 235, .25);
+  position: relative;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  width: min(460px, 100%);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--primary), #94a3b8);
+  border-radius: 38% 62% 55% 45% / 55% 45% 55% 45%;
+  animation: morph 8s ease-in-out infinite;
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 38% 62% 55% 45% / 55% 45% 55% 45%; transform: rotate(0deg); }
+  50%      { border-radius: 62% 38% 45% 55% / 45% 55% 45% 55%; transform: rotate(10deg); }
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+  color: var(--text-soft);
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, 10px); }
+}
+
+/* =========================================================
+   Step 5: Sections (shared styles)
+   ========================================================= */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--surface);
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--primary);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-soft);
+  max-width: 620px;
+  margin: 0 auto 46px;
+}
+
+/* Cards grid (used for Civil Engineering + Projects) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+}
+
+/* =========================================================
+   Step 6: About section
+   ========================================================= */
+.about-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 45px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.about-image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-text h3 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.about-text p {
+  color: var(--text-soft);
+  margin-bottom: 14px;
+}
+
+.about-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.about-info div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+/* =========================================================
+   Step 7: Education section
+   ========================================================= */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.edu-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.edu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+}
+
+.edu-icon {
+  font-size: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.edu-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(37, 99, 235, .12);
+  color: var(--primary);
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.edu-body h3 {
+  font-size: 19px;
+  margin: 10px 0 2px;
+}
+
+.edu-body h4 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.edu-body p {
+  font-size: 14.5px;
+  color: var(--text-soft);
+}
+
+/* Small chips listing the subjects being studied */
+.course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.course-list span {
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* =========================================================
+   Step 8: Civil Engineering section
+   ========================================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px 26px;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+}
+
+.card-icon {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+/* Interests chips at the bottom of the Civil Engineering section */
+.interests {
+  margin-top: 50px;
+  text-align: center;
+}
+
+.interests h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.interest-tags span {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: .25s;
+}
+
+.interest-tags span:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   Step 9: Skills section
+   ========================================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 50px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.skills-subtitle {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+}
+
+/* A software I am learning (AutoCAD, Revit, STAAD.Pro) */
+.learning-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.learning-card:hover {
+  transform: translateX(6px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.learning-icon {
+  font-size: 26px;
+  background: var(--surface);
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.learning-card h4 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+/* "Learning" badge */
+.badge {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, .15);
+  color: #b45309;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+body.dark .badge {
+  color: #fbbf24;
+}
+
+.learning-card p {
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+/* Personal skill tags */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill-tags span {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: .25s;
+}
+
+.skill-tags span:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   Step 10: Projects section
+   ========================================================= */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.project img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;   /* image fills the box without stretching */
+  transition: transform .5s;
+}
+
+.project:hover img {
+  transform: scale(1.06);
+}
+
+.project-body {
+  padding: 22px;
+}
+
+.project-body h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.project-body p {
+  color: var(--text-soft);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tags span {
+  font-size: 12px;
+  background: rgba(37, 99, 235, .1);
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   Step 11: Contact section
+   ========================================================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  transition: transform .3s, border-color .3s;
+}
+
+.contact-item:hover {
+  transform: translateX(6px);
+  border-color: var(--primary);
+}
+
+.contact-icon {
+  font-size: 26px;
+  background: var(--surface);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.contact-item h4 {
+  font-size: 15px;
+}
+
+.contact-item p {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.contact-form {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
+}
+
+/* Error messages (hidden until JavaScript adds text) */
+.error {
+  color: #ef4444;
+  font-size: 12.5px;
+  display: block;
+  min-height: 16px;
+  margin-top: 4px;
+}
+
+.form-group.invalid input,
+.form-group.invalid textarea {
+  border-color: #ef4444;
+}
+
+.form-status {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--primary);
+  text-align: center;
+  min-height: 20px;
+}
+
+/* =========================================================
+   Step 12: Buttons, footer & reveal animation
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, .3);
+}
+
+.btn-outline {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: var(--text);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.btn-block {
+  width: 100%;
+  border: 0;
+  font-family: inherit;
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.footer a {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Elements that will "fade in" when scrolled to */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   Step 13: Mobile responsive design
+   ========================================================= */
+@media (max-width: 900px) {
+  .hero-inner,
+  .about-grid,
+  .skills-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;      /* stack everything on top of each other */
+  }
+
+  .hero-image {
+    order: -1;                        /* photo appears first on mobile */
+    margin-bottom: 20px;
+  }
+
+  .hero-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .shape {
+    width: 90%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Show hamburger menu */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: var(--nav-height);
+    right: 0;
+    width: min(320px, 85%);
+    background: var(--surface);
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 0;
+    border-radius: 0 0 0 16px;
+    box-shadow: var(--shadow);
+    transform: translateX(110%);
+    transition: transform .35s ease;
+  }
+
+  .nav-menu.open {
+    transform: translateX(0);
+  }
+
+  .nav-link {
+    padding: 13px 24px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .about-info {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-card {
+    flex-direction: column;
+  }
+
+  .contact-form {
+    padding: 22px;
+  }
+}
